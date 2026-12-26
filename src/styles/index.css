@@ -1,0 +1,71 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-canvas font-sans text-fg antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+  ::selection {
+    @apply bg-accent text-white;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Only the sheet on the page reaches the paper. */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  @page drawing {
+    size: 420mm 297mm;
+    margin: 0;
+  }
+  /* The page name sits on body too: a change of name between body and sheet would add a blank page. */
+  body:has(.print-a3),
+  .print-a3 {
+    page: drawing;
+  }
+  .print-a3 {
+    height: 296.9mm;
+    overflow: hidden;
+    transform: none !important;
+    print-color-adjust: exact;
+  }
+  :has(> .print-a3) + :has(> .print-a3) .print-a3 {
+    break-before: page;
+  }
+  html:has(.print-sheet),
+  body:has(.print-sheet) {
+    height: auto;
+    min-height: 0;
+    background: white;
+  }
+  body:has(.print-sheet) *:not(:has(.print-sheet), .print-sheet, .print-sheet *) {
+    display: none;
+  }
+  body:has(.print-sheet) *:has(.print-sheet) {
+    display: contents;
+  }
+  .print-sheet {
+    max-width: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+}

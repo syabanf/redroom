@@ -1,0 +1,7 @@
+services:
+  web:
+    build: .
+    image: redroom
+    ports:
+      - "${REDROOM_PORT:-8098}:8080"
+    restart: unless-stopped
